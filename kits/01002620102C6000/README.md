@@ -51,7 +51,7 @@ The NPDM declares 0 MB of system resource and a 39-bit address space. `mem_reser
 
 ## Open
 
-- **Reader:** the app needs igawa6/peanuts-native#3132 to find the shaders.
+- **Reader:** the app needs igawa6/peanuts-native#3132 to find the shaders. `kit.toml` names it in `needs` (`reader.nxcache`), so an app without it does not take this kit. 0.2.3 does not have it. `min_app` is the release after it for now, and changes if the reader comes later. The runs above used a kit file from before these two lines; nothing else in it changed.
 - **60 fps:** the game speed was not timed (10 game seconds in 10 s). The large scenes outside do not hold 60 at 1080p; which pass costs the GPU time is not known. Two five-second windows after them (44.6 and 50.3 fps) had the GPU at 8 ms; their cause was not looked for.
 - **Memory:** the three guesses above.
 - **Title and opening:** one game thread (`0x1005`) keeps the fastest CPU core busy there without a pause, and that core reads 89 to 101 °C (the battery 37 °C). In the first level the thread is not among the six busiest, and the hottest core reads 58 to 77 °C. What the thread waits for was not looked into.
