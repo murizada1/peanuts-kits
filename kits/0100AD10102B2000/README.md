@@ -51,7 +51,7 @@ The split also reports one `6-resi.bsm` chunk it cannot read (a length past the 
 
 ## Open
 
-- **Reader:** the app needs igawa6/peanuts-native#3132 to find the shaders.
+- **Reader:** the app needs igawa6/peanuts-native#3132 to find the shaders. `kit.toml` names it in `needs` (`reader.nxcache`), so an app without it does not take this kit. 0.2.3 does not have it. `min_app` is the release after it for now, and changes if the reader comes later. The runs above used a kit file from before these two lines; nothing else in it changed.
 - **Shader coverage:** the file-backed cache includes all previously captured shaders and many more, but it has only been played through the opening and the start of the game: levels after the start of level 3 (Neptune's Bounty onward) have not been tested with it.
 - **Smoke route:** [`smoke.tsv`](profile/smoke.tsv) is written from a recorded run's video and log (presses timed from the video); the regression harness has not run it yet. Its presses are counted in frames at the game's own 30 fps, so at the 60 fps cap they come too early.
 - **Prewarm seed:** not made. The `vk_pipelines.keys` of the 2026-12-23 run is from a fresh cache.
